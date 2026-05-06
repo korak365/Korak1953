@@ -1,0 +1,24 @@
+# Apify Actor Dockerfile
+FROM apify/actor-node:22
+
+# Check preinstalled packages
+RUN npm ls crawlee apify playwright
+
+# Copy package files first for cache-friendly builds
+COPY --chown=myuser:myuser package*.json ./
+
+# Install dependencies (omit dev for smaller image)
+RUN npm --quiet set progress=false \
+    && npm install --omit=dev --omit=optional \
+    && echo "Installed NPM packages:" \
+    && (npm list --omit=dev --all || true) \
+    && echo "Node.js version:" \
+    && node --version \
+    && echo "NPM version:" \
+    && npm --version \
+    && rm -r ~/.npm
+
+# Copy rest of source
+COPY --chown=myuser:myuser . ./
+
+CMD npm start --silent

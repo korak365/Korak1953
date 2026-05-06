@@ -1,0 +1,65 @@
+{
+  "title": "Input schema of the Podcast Guest Lead Gen scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Aggregator pages, podcast homepages, or search pages to start scraping (Playwright mode).",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://podcasts.google.com/"
+        }
+      ]
+    },
+    "useRss": {
+      "title": "Parse RSS feeds",
+      "type": "boolean",
+      "description": "When true, parse provided RSS feeds (rssFeeds) and include discovered episodes.",
+      "default": true
+    },
+    "rssFeeds": {
+      "title": "RSS feed URLs",
+      "type": "array",
+      "description": "List of podcast RSS feed URLs to parse for episodes (used when useRss is true).",
+      "prefill": [
+        {
+          "url": "https://feeds.simplecast.com/xxxxxxxx"
+        }
+      ]
+    },
+    "maxRequestsPerCrawl": {
+      "title": "Max Requests per Crawl",
+      "type": "integer",
+      "default": 200
+    },
+    "scrollIterations": {
+      "title": "Scroll iterations",
+      "type": "integer",
+      "description": "How many times to scroll to load more items on dynamic pages.",
+      "default": 6
+    },
+    "authMethod": {
+      "title": "Authentication method",
+      "type": "string",
+      "description": "If you need to access content behind login, choose 'none', 'cookie', or 'credentials'. Placeholder flow included.",
+      "default": "none",
+      "enum": ["none", "cookie", "credentials"]
+    },
+    "cookieString": {
+      "title": "Cookie string (if cookie auth)",
+      "type": "string",
+      "description": "Session cookie string to inject into Playwright context (store as secret in Cloud).",
+      "default": ""
+    },
+    "dedupe": {
+      "title": "Deduplicate results",
+      "type": "boolean",
+      "description": "If true, store seen episode+guest signatures in Key-Value store and only emit new items.",
+      "default": true
+    }
+  },
+  "required": []
+}

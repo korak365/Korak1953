@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["creator", "episodeTitle", "guestNames", "episodeUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "creator": { "label": "Creator / Show", "format": "text" },
+          "episodeTitle": { "label": "Episode title", "format": "text" },
+          "guestNames": { "label": "Guest(s)", "format": "array" },
+          "episodeUrl": { "label": "Episode URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
